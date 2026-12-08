@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CrowPanel Baglanti</title>
+</head>
+<body style="background:#000;color:#fff;font-family:sans-serif;text-align:center;padding-top:60px">
+  <h2>CrowPanel'e yonlendiriliyor...</h2>
+  <script>
+    const p = new URLSearchParams(location.search);
+    const code = p.get("code"), ip = p.get("state");
+    if (code && ip) {
+      location.href = "http://" + ip + "/cb?code=" + encodeURIComponent(code);
+    } else {
+      document.body.innerHTML = "<h2>Hata: Yetkilendirme kodu alinamadi.</h2>";
+    }
+  </script>
+</body>
+</html>
